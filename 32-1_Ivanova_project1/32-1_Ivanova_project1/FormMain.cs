@@ -85,5 +85,12 @@ namespace _32_1_Ivanova_project1
         {
 
         }
+
+        private void buttonTrain_Click(object sender, EventArgs e)
+        {
+            network.Train(network);
+
+            MessageBox.Show("Обучение успешно завершено.", "Информация", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
     }
 }

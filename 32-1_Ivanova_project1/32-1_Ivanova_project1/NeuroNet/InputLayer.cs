@@ -78,5 +78,10 @@ namespace _32_1_Ivanova_project1.NeuroNet
                     break;
             }
         }
+
+        internal object Shuffling_Array_Rows(double[,] trainset)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

@@ -34,9 +34,65 @@ namespace _32_1_Ivanova_project1.NeuroNet
             hidden_layer1.Data=netInput;
             hidden_layer1.Recognize(null,hidden_layer2);
             hidden_layer2.Recognize(null,output_layer);
-
             output_layer.Recognize(this, null);
 
         }
-    }
+
+        public void Train (Network net)
+        {
+            input_layer = new InputLayer(NetworkMode.Train);
+            int epoches = 100;
+            double tmpSumError;
+            double[] errors;
+            double[] tmp_gsums1;
+            double[] tmp_gsums2;
+
+            e_error_avr = new double[epoches];
+
+            for (int k = 0; k < epoches; k++)
+            {
+                e_error_avr[k] = 0;
+                object p = input_layer.Shuffling_Array_Rows(input_layer.Trainset);
+
+                for (int i = 0; i < input_layer.Trainset.GetLength(0); i++)
+                {
+                    double[] tmpTrain = new double[15];
+                    for (int j = 0; j < tmpTrain.Length; j++)
+                    {
+                        tmpTrain[j] = input_layer.Trainset[i,j+1];
+                    }
+
+                    //прямой проход
+                    ForwardPass(tmpTrain); //прямой проход обучающего образа
+
+                    //вычисление ошибки по итерации
+                    tmpSumError = 0; //для каждого обучающего образа среднее значение ошибок этого образа обнуляется
+                    errors = new double[fact.Length]; //переопределение массива сигнала ошибки выходного слоя
+                    for (int x=0; x<errors.Length; x++)
+                    {
+                        if (x == input_layer.Trainset[i, 0]) errors[x] = 1.0 - fact[x]; //если номер выходного нейрона совпадает с желаемым откликом                        else errors[x] = -fact[x];
+                        else errors[x] = -fact[x]; //errors[x]=0.0-net.fact[x];
+
+                        tmpSumError += errors[x] * errors[x] / 2;
+                    }
+
+                    e_error_avr[k] += tmpSumError / errors.Length; //суммарное значение энергии ошибки k-ой эпохи
+
+                    tmp_gsums2 = output_layer.BackwardPass(errors);
+                    tmp_gsums1 = hidden_layer2.BackwardPass(tmp_gsums2);
+                    hidden_layer1.BackwardPass(tmp_gsums2);
+                }
+
+                e_error_avr[k] /= input_layer.Trainset.GetLength(0);
+
+
+            }
+
+            input_layer = null;
+
+            hidden_layer1.WeightInitialize(MemoryMode.SET, nameof(hidden_layer1) + "_memory.csv");
+            hidden_layer2.WeightInitialize(MemoryMode.SET, nameof(hidden_layer2) + "_memory.csv");
+            output_layer.WeightInitialize(MemoryMode.SET, nameof(hidden_layer1) + "_memory.csv");
+
+        }
 }

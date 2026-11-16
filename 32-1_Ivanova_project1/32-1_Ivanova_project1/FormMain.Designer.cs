@@ -50,22 +50,24 @@ namespace _32_1_Ivanova_project1
             this.saveTestSample = new System.Windows.Forms.Button();
             this.labelOutput = new System.Windows.Forms.Label();
             this.labelProbability = new System.Windows.Forms.Label();
+            this.buttonTrain = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDown_NecessaryOutput)).BeginInit();
             this.SuspendLayout();
             // 
             // buttonRecognize
             // 
-            this.buttonRecognize.Location = new System.Drawing.Point(300, 340);
+            this.buttonRecognize.Location = new System.Drawing.Point(460, 93);
             this.buttonRecognize.Name = "buttonRecognize";
-            this.buttonRecognize.Size = new System.Drawing.Size(103, 32);
+            this.buttonRecognize.Size = new System.Drawing.Size(128, 27);
             this.buttonRecognize.TabIndex = 0;
             this.buttonRecognize.Text = "Распознать";
             this.buttonRecognize.UseVisualStyleBackColor = true;
+            this.buttonRecognize.Click += new System.EventHandler(this.recognizeButton_Click);
             // 
             // button1
             // 
             this.button1.BackColor = System.Drawing.Color.White;
-            this.button1.Location = new System.Drawing.Point(286, 36);
+            this.button1.Location = new System.Drawing.Point(281, 84);
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(45, 45);
             this.button1.TabIndex = 1;
@@ -75,7 +77,7 @@ namespace _32_1_Ivanova_project1
             // button2
             // 
             this.button2.BackColor = System.Drawing.Color.White;
-            this.button2.Location = new System.Drawing.Point(338, 36);
+            this.button2.Location = new System.Drawing.Point(333, 84);
             this.button2.Name = "button2";
             this.button2.Size = new System.Drawing.Size(45, 45);
             this.button2.TabIndex = 2;
@@ -85,7 +87,7 @@ namespace _32_1_Ivanova_project1
             // button3
             // 
             this.button3.BackColor = System.Drawing.Color.White;
-            this.button3.Location = new System.Drawing.Point(389, 36);
+            this.button3.Location = new System.Drawing.Point(384, 84);
             this.button3.Name = "button3";
             this.button3.Size = new System.Drawing.Size(45, 45);
             this.button3.TabIndex = 3;
@@ -95,7 +97,7 @@ namespace _32_1_Ivanova_project1
             // button4
             // 
             this.button4.BackColor = System.Drawing.Color.White;
-            this.button4.Location = new System.Drawing.Point(286, 87);
+            this.button4.Location = new System.Drawing.Point(281, 135);
             this.button4.Name = "button4";
             this.button4.Size = new System.Drawing.Size(45, 45);
             this.button4.TabIndex = 4;
@@ -105,7 +107,7 @@ namespace _32_1_Ivanova_project1
             // button5
             // 
             this.button5.BackColor = System.Drawing.Color.White;
-            this.button5.Location = new System.Drawing.Point(338, 87);
+            this.button5.Location = new System.Drawing.Point(333, 135);
             this.button5.Name = "button5";
             this.button5.Size = new System.Drawing.Size(45, 45);
             this.button5.TabIndex = 5;
@@ -115,7 +117,7 @@ namespace _32_1_Ivanova_project1
             // button6
             // 
             this.button6.BackColor = System.Drawing.Color.White;
-            this.button6.Location = new System.Drawing.Point(389, 87);
+            this.button6.Location = new System.Drawing.Point(384, 135);
             this.button6.Name = "button6";
             this.button6.Size = new System.Drawing.Size(45, 45);
             this.button6.TabIndex = 6;
@@ -125,7 +127,7 @@ namespace _32_1_Ivanova_project1
             // button7
             // 
             this.button7.BackColor = System.Drawing.Color.White;
-            this.button7.Location = new System.Drawing.Point(286, 138);
+            this.button7.Location = new System.Drawing.Point(281, 186);
             this.button7.Name = "button7";
             this.button7.Size = new System.Drawing.Size(45, 45);
             this.button7.TabIndex = 7;
@@ -135,7 +137,7 @@ namespace _32_1_Ivanova_project1
             // button8
             // 
             this.button8.BackColor = System.Drawing.Color.White;
-            this.button8.Location = new System.Drawing.Point(338, 138);
+            this.button8.Location = new System.Drawing.Point(333, 186);
             this.button8.Name = "button8";
             this.button8.Size = new System.Drawing.Size(45, 45);
             this.button8.TabIndex = 8;
@@ -145,7 +147,7 @@ namespace _32_1_Ivanova_project1
             // button9
             // 
             this.button9.BackColor = System.Drawing.Color.White;
-            this.button9.Location = new System.Drawing.Point(389, 138);
+            this.button9.Location = new System.Drawing.Point(384, 186);
             this.button9.Name = "button9";
             this.button9.Size = new System.Drawing.Size(45, 45);
             this.button9.TabIndex = 9;
@@ -155,7 +157,7 @@ namespace _32_1_Ivanova_project1
             // button10
             // 
             this.button10.BackColor = System.Drawing.Color.White;
-            this.button10.Location = new System.Drawing.Point(286, 189);
+            this.button10.Location = new System.Drawing.Point(281, 237);
             this.button10.Name = "button10";
             this.button10.Size = new System.Drawing.Size(45, 45);
             this.button10.TabIndex = 10;
@@ -165,7 +167,7 @@ namespace _32_1_Ivanova_project1
             // button11
             // 
             this.button11.BackColor = System.Drawing.Color.White;
-            this.button11.Location = new System.Drawing.Point(338, 189);
+            this.button11.Location = new System.Drawing.Point(333, 237);
             this.button11.Name = "button11";
             this.button11.Size = new System.Drawing.Size(45, 45);
             this.button11.TabIndex = 11;
@@ -175,7 +177,7 @@ namespace _32_1_Ivanova_project1
             // button12
             // 
             this.button12.BackColor = System.Drawing.Color.White;
-            this.button12.Location = new System.Drawing.Point(389, 189);
+            this.button12.Location = new System.Drawing.Point(384, 237);
             this.button12.Name = "button12";
             this.button12.Size = new System.Drawing.Size(45, 45);
             this.button12.TabIndex = 12;
@@ -185,7 +187,7 @@ namespace _32_1_Ivanova_project1
             // button13
             // 
             this.button13.BackColor = System.Drawing.Color.White;
-            this.button13.Location = new System.Drawing.Point(286, 240);
+            this.button13.Location = new System.Drawing.Point(281, 288);
             this.button13.Name = "button13";
             this.button13.Size = new System.Drawing.Size(45, 45);
             this.button13.TabIndex = 13;
@@ -195,7 +197,7 @@ namespace _32_1_Ivanova_project1
             // button14
             // 
             this.button14.BackColor = System.Drawing.Color.White;
-            this.button14.Location = new System.Drawing.Point(338, 240);
+            this.button14.Location = new System.Drawing.Point(333, 288);
             this.button14.Name = "button14";
             this.button14.Size = new System.Drawing.Size(45, 45);
             this.button14.TabIndex = 14;
@@ -205,7 +207,7 @@ namespace _32_1_Ivanova_project1
             // button15
             // 
             this.button15.BackColor = System.Drawing.Color.White;
-            this.button15.Location = new System.Drawing.Point(389, 240);
+            this.button15.Location = new System.Drawing.Point(384, 288);
             this.button15.Name = "button15";
             this.button15.Size = new System.Drawing.Size(45, 45);
             this.button15.TabIndex = 15;
@@ -214,7 +216,7 @@ namespace _32_1_Ivanova_project1
             // 
             // numericUpDown_NecessaryOutput
             // 
-            this.numericUpDown_NecessaryOutput.Location = new System.Drawing.Point(300, 303);
+            this.numericUpDown_NecessaryOutput.Location = new System.Drawing.Point(294, 339);
             this.numericUpDown_NecessaryOutput.Maximum = new decimal(new int[] {
             9,
             0,
@@ -226,9 +228,9 @@ namespace _32_1_Ivanova_project1
             // 
             // saveTrainSample
             // 
-            this.saveTrainSample.Location = new System.Drawing.Point(466, 200);
+            this.saveTrainSample.Location = new System.Drawing.Point(263, 380);
             this.saveTrainSample.Name = "saveTrainSample";
-            this.saveTrainSample.Size = new System.Drawing.Size(177, 23);
+            this.saveTrainSample.Size = new System.Drawing.Size(177, 42);
             this.saveTrainSample.TabIndex = 17;
             this.saveTrainSample.Text = "Сохранить обучающее";
             this.saveTrainSample.UseVisualStyleBackColor = true;
@@ -236,9 +238,9 @@ namespace _32_1_Ivanova_project1
             // 
             // saveTestSample
             // 
-            this.saveTestSample.Location = new System.Drawing.Point(466, 240);
+            this.saveTestSample.Location = new System.Drawing.Point(263, 428);
             this.saveTestSample.Name = "saveTestSample";
-            this.saveTestSample.Size = new System.Drawing.Size(177, 23);
+            this.saveTestSample.Size = new System.Drawing.Size(177, 38);
             this.saveTestSample.TabIndex = 18;
             this.saveTestSample.Text = "Сохранить тестовое";
             this.saveTestSample.UseVisualStyleBackColor = true;
@@ -248,7 +250,7 @@ namespace _32_1_Ivanova_project1
             // 
             this.labelOutput.AutoSize = true;
             this.labelOutput.Font = new System.Drawing.Font("Microsoft Sans Serif", 36F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelOutput.Location = new System.Drawing.Point(30, 2);
+            this.labelOutput.Location = new System.Drawing.Point(211, 2);
             this.labelOutput.Name = "labelOutput";
             this.labelOutput.Size = new System.Drawing.Size(127, 69);
             this.labelOutput.TabIndex = 19;
@@ -258,17 +260,28 @@ namespace _32_1_Ivanova_project1
             // 
             this.labelProbability.AutoSize = true;
             this.labelProbability.Font = new System.Drawing.Font("Microsoft Sans Serif", 19.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelProbability.Location = new System.Drawing.Point(489, 27);
+            this.labelProbability.Location = new System.Drawing.Point(377, 27);
             this.labelProbability.Name = "labelProbability";
-            this.labelProbability.Size = new System.Drawing.Size(220, 39);
+            this.labelProbability.Size = new System.Drawing.Size(211, 38);
             this.labelProbability.TabIndex = 20;
             this.labelProbability.Text = "Вероятность";
+            // 
+            // buttonTrain
+            // 
+            this.buttonTrain.Location = new System.Drawing.Point(460, 143);
+            this.buttonTrain.Name = "buttonTrain";
+            this.buttonTrain.Size = new System.Drawing.Size(128, 28);
+            this.buttonTrain.TabIndex = 21;
+            this.buttonTrain.Text = "Обучить";
+            this.buttonTrain.UseVisualStyleBackColor = true;
+            this.buttonTrain.Click += new System.EventHandler(this.buttonTrain_Click);
             // 
             // FormMain
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
+            this.ClientSize = new System.Drawing.Size(800, 590);
+            this.Controls.Add(this.buttonTrain);
             this.Controls.Add(this.labelProbability);
             this.Controls.Add(this.labelOutput);
             this.Controls.Add(this.saveTestSample);
@@ -322,6 +335,7 @@ namespace _32_1_Ivanova_project1
         private System.Windows.Forms.Button saveTestSample;
         private System.Windows.Forms.Label labelOutput;
         private System.Windows.Forms.Label labelProbability;
+        private System.Windows.Forms.Button buttonTrain;
     }
 }
 
