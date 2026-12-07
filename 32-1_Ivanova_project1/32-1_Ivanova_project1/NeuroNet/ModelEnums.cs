@@ -1,22 +1,22 @@
 ﻿namespace _32_1_Ivanova_project1.NeuroNet
 {
-    enum MemoryMode
+    enum MemoryMode // что делать с файлом весов
     {
-        GET,
-        SET,
-        INIT
+        GET, // прочитать веса из файла
+        SET, // записать текущие веса нейронов в файл
+        INIT // создать случайные веса и записать в файл
     }
 
-    enum NeuronType
+    enum NeuronType // тип нейрона, определяет функцию активации
     {
-        Hidden,
-        Output
+        Hidden, // скрытый: гиперболический тангенс
+        Output // выходной: e^s (числитель Softmax)
     }
 
-    enum NetworkMode
+    enum NetworkMode // режим работы входного слоя
     {
-        Train,
-        Test,
+        Train,    // обучающая выборка
+        Test,    // тестовая выборка
         Demo
     }
 }

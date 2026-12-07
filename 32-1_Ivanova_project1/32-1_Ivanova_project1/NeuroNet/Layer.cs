@@ -17,21 +17,20 @@ namespace _32_1_Ivanova_project1.NeuroNet
         protected string pathDirWeights;      // Путь к каталогу с весами
         protected string pathFileWeights;     // Путь к файлу с весами
         protected int numofneurons;           // Число нейронов текущего слоя
-        protected int numofprevneurons;       // Число нейронов предыдущего слоя
-        protected const double learningrate = 0.05; // Скорость обучения
-        protected const double momentum = 0.5;      // Момент обучения
-        protected double[,] lastdeltaweights;       // Веса предыдущей итерации
+        protected int numofprevneurons;       // Число нейронов предыдущего слоя (= число входов)
+        protected const double learningrate = 0.06; // Скорость обучения (размер шага обучения)
+        protected const double momentum = 0.367;      // Момент обучения (доля прошлого шага)
+        protected double[,] lastdeltaweights;       // Веса предыдущей итерации для момента
         protected Neuron[] neurons;                 // Массив нейронов
 
         // Свойства
         public double[] Data
         {
-            set
+            set // только запись
             {
-                // Передача входных данных на нейроны
                 for (int i = 0; i < numofneurons; i++)
                 {
-                    neurons[i].Activator(value); // Примечание: на фото может быть value, но по логике здесь должен быть массив. Оставляем как на фото.
+                    neurons[i].Activator(value);// подаём один и тот же вход на все нейроны слоя
                 }
             }
         }
@@ -63,7 +62,7 @@ namespace _32_1_Ivanova_project1.NeuroNet
             }
             else
             {
-                // Если файла нет, создаем директорию и инициализируем веса
+                // Если файла нет, создаем директорию и первый запуск
                 Directory.CreateDirectory(pathDirWeights);
                 Weights = WeightInitialize(MemoryMode.INIT, pathFileWeights);
             }
@@ -76,7 +75,7 @@ namespace _32_1_Ivanova_project1.NeuroNet
                 {
                     tmp_weights[j] = Weights[i, j];
                 }
-                neurons[i] = new Neuron(tmp_weights, nt); // Заполнение массива нейронами
+                neurons[i] = new Neuron(tmp_weights, nt); // раздаём каждому нейрону его строку весов
             }
         }
 
@@ -91,7 +90,7 @@ namespace _32_1_Ivanova_project1.NeuroNet
             switch (mm)
             {
                 case MemoryMode.GET:
-                    tmpStrWeights = File.ReadAllLines(path); // Считывание строк текстового массива весов
+                    tmpStrWeights = File.ReadAllLines(path); // Считывание всех строк текстового массива весов
                     string[] memory_element;
                     for (int i = 0; i < numofneurons; i++)
                     {
@@ -165,21 +164,21 @@ namespace _32_1_Ivanova_project1.NeuroNet
 
                 case MemoryMode.INIT:
                 { 
-                    Random rnd = new Random();
-                    double range = 1.0 / Math.Sqrt(numofprevneurons);   // разброс весов
+                    Random rnd = new Random(); // диапазон весов
+                        double range = 1.0 / Math.Sqrt(numofprevneurons);   // разброс весов
                     string[] initStr = new string[numofneurons];
 
                     for (int i = 0; i < numofneurons; i++)
                     {
-                    tmpStr = "";
-                    for (int j = 0; j < numofprevneurons + 1; j++)
-                    {
-                    // случайное число из [-range; +range], среднее равно 0
-                    weights[i, j] = (rnd.NextDouble() * 2 - 1) * range;
+                        tmpStr = "";
+                        for (int j = 0; j < numofprevneurons + 1; j++)
+                        {
+                            // случайное число из [-range; +range], среднее равно 0
+                            weights[i, j] = (rnd.NextDouble() * 2 - 1) * range;
 
-                    if (j > 0) tmpStr += ";";
-                    tmpStr += weights[i, j].ToString(CultureInfo.InvariantCulture);
-                    }
+                            if (j > 0) tmpStr += ";";
+                            tmpStr += weights[i, j].ToString(CultureInfo.InvariantCulture);
+                        }
                     initStr[i] = tmpStr;
                     }
 
@@ -190,7 +189,7 @@ namespace _32_1_Ivanova_project1.NeuroNet
 
             return weights;
         }
-        
+        // Метод расчета среднего
         protected double Calc_A(double[] arr)
         {
             double sum = 0;
@@ -210,7 +209,7 @@ namespace _32_1_Ivanova_project1.NeuroNet
 
         }
 
-        abstract public void Recognize(Network net, Layer nextLayer); // для прямых проходов
-        abstract public double[] BackwardPass(double[] stuff);        // и обратных
+        abstract public void Recognize(Network net, Layer nextLayer); // для прямого проходов
+        abstract public double[] BackwardPass(double[] stuff);        // и обратного проходов
     }
 }

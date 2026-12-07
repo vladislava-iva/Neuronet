@@ -21,27 +21,27 @@ namespace _32_1_Ivanova_project1.NeuroNet
         public double[] Fact { get => fact; }    // массив фактического выхода сети
 
         // среднее значение энергии ошибки эпохи обучения
-        public double[] E_Error_Avr 
+        public double[] E_Error_Avr
         {
             get => e_error_avr;
-            set=> e_error_avr=value;
+            set => e_error_avr = value;
         }
 
         public Network() { }
 
         public void ForwardPass(double[] netInput)
         {
-            hidden_layer1.Data=netInput;
-            hidden_layer1.Recognize(null,hidden_layer2);
-            hidden_layer2.Recognize(null,output_layer);
-            output_layer.Recognize(this, null);
+            hidden_layer1.Data = netInput;
+            hidden_layer1.Recognize(null, hidden_layer2);// выходы слоя 1 -> слой 2
+            hidden_layer2.Recognize(null, output_layer); // выходы слоя 2 -> выходной (e^s)
+            output_layer.Recognize(this, null);// Softmax -> fact
 
         }
 
-        public void Train (Network net)
+        public void Train(Network net)
         {
             input_layer = new InputLayer(NetworkMode.Train);
-            int epoches = 100;
+            int epoches = 7;
             double tmpSumError;
             double[] errors;
             double[] tmp_gsums1;
@@ -59,7 +59,7 @@ namespace _32_1_Ivanova_project1.NeuroNet
                     double[] tmpTrain = new double[15];
                     for (int j = 0; j < tmpTrain.Length; j++)
                     {
-                        tmpTrain[j] = input_layer.Trainset[i,j+1];
+                        tmpTrain[j] = input_layer.Trainset[i, j + 1];
                     }
 
                     //прямой проход
@@ -68,9 +68,9 @@ namespace _32_1_Ivanova_project1.NeuroNet
                     //вычисление ошибки по итерации
                     tmpSumError = 0; //для каждого обучающего образа среднее значение ошибок этого образа обнуляется
                     errors = new double[fact.Length]; //переопределение массива сигнала ошибки выходного слоя
-                    for (int x=0; x<errors.Length; x++)
+                    for (int x = 0; x < errors.Length; x++)
                     {
-                        if (x == input_layer.Trainset[i, 0]) errors[x] = 1.0 - fact[x]; //если номер выходного нейрона совпадает с желаемым откликом                        else errors[x] = -fact[x];
+                        if (x == input_layer.Trainset[i, 0]) errors[x] = 1.0 - fact[x]; //если номер выходного нейрона совпадает с желаемым откликом else errors[x] = -fact[x];
                         else errors[x] = -fact[x]; //errors[x]=0.0-net.fact[x];
 
                         tmpSumError += errors[x] * errors[x] / 2;
@@ -80,7 +80,8 @@ namespace _32_1_Ivanova_project1.NeuroNet
 
                     tmp_gsums2 = output_layer.BackwardPass(errors);
                     tmp_gsums1 = hidden_layer2.BackwardPass(tmp_gsums2);
-                    hidden_layer1.BackwardPass(tmp_gsums2);
+                    //hidden_layer1.BackwardPass(tmp_gsums2);
+                    hidden_layer1.BackwardPass(tmp_gsums1);
                 }
 
                 e_error_avr[k] /= input_layer.Trainset.GetLength(0);
@@ -95,4 +96,51 @@ namespace _32_1_Ivanova_project1.NeuroNet
             output_layer.WeightInitialize(MemoryMode.SET, nameof(hidden_layer1) + "_memory.csv");
 
         }
-}
+
+        //тестирование сети
+        public void Test()
+        {
+            input_layer = new InputLayer(NetworkMode.Test);   // инициализация входного слоя
+            int epoches = 10; // количество эпох тестирования
+            double tmpSumError; // временная переменная суммы ошибок
+            double[] errors; // вектор (массив) сигнала ошибки выходного слоя
+
+            e_error_avr = new double[epoches];
+
+            for (int k = 0; k < epoches; k++)                  // перебор эпох тестирования
+            {
+                e_error_avr[k] = 0;                            // вначале каждой эпохи значение средней энергии ошибки обнуляется
+                input_layer.Shuffling_Array_Rows(input_layer.Testset);   // перетасовка тестовой выборки
+
+                for (int i = 0; i < input_layer.Testset.GetLength(0); i++)
+                {
+                    double[] tmpTest = new double[15];
+                    for (int j = 0; j < tmpTest.Length; j++)
+                        tmpTest[j] = input_layer.Testset[i, j + 1];
+
+                    //прямой проход
+                    ForwardPass(tmpTest);                      // прямой проход тестового образа
+
+                    //вычисление ошибки по итерации
+                    tmpSumError = 0;                           // для каждого образа среднее значение ошибок обнуляется
+                    errors = new double[fact.Length];          // переопределение массива сигнала ошибки выходного слоя
+                    for (int x = 0; x < errors.Length; x++)
+                    {
+                        if (x == input_layer.Testset[i, 0])    // если номер выходного нейрона совпадает с желаемым откликом
+                            errors[x] = 1.0 - fact[x];
+                        else
+                            errors[x] = -fact[x];              // errors[x] = 0.0 - net.fact[x];
+
+                        tmpSumError += errors[x] * errors[x] / 2;   // энергия ошибки 0.5*error^2
+                    }
+
+                    e_error_avr[k] += tmpSumError / errors.Length;  // суммарное значение энергии ошибки k-й эпохи
+                }
+
+                e_error_avr[k] /= input_layer.Testset.GetLength(0); // среднее значение энергии ошибки k-й эпохи
+            }
+
+            input_layer = null;                                // обнуление (уборка) входного слоя
+        }
+    }
+  }

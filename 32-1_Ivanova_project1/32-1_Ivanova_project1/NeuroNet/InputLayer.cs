@@ -58,7 +58,7 @@ namespace _32_1_Ivanova_project1.NeuroNet
                     }
                     break;
                 case NetworkMode.Test:
-                    tmpArrStr = File.ReadAllLines(path + "train.txt");
+                    tmpArrStr = File.ReadAllLines(path + "test.txt");
                     testset = new double[tmpArrStr.Length, 16];
 
                     for (int i = 0; i < tmpArrStr.Length; i++)
@@ -79,9 +79,23 @@ namespace _32_1_Ivanova_project1.NeuroNet
             }
         }
 
-        internal object Shuffling_Array_Rows(double[,] trainset)
+        internal object Shuffling_Array_Rows(double[,] arr)
         {
-            throw new NotImplementedException();
+            Random rnd = new Random();
+            int rows = arr.GetLength(0), cols = arr.GetLength(1);
+
+            for (int i = rows - 1; i > 0; i--)
+            {
+                int j = rnd.Next(i + 1);
+                for (int c = 0; c < cols; c++)
+                {
+                    double t = arr[i, c];
+                    arr[i, c] = arr[j, c];
+                    arr[j, c] = t;
+                }
+            }
+
+            return arr;   // возвращаем перемешанный массив
         }
     }
 }

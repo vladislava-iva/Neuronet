@@ -1,0 +1,5 @@
+C:\Users\Влада\source\repos\32-1_Ivanova_project1\32-1_Ivanova_project1\obj\Release\32-1_Ivanova_project1.csproj.AssemblyReference.cache
+C:\Users\Влада\source\repos\32-1_Ivanova_project1\32-1_Ivanova_project1\obj\Release\_32_1_Ivanova_project1.FormMain.resources
+C:\Users\Влада\source\repos\32-1_Ivanova_project1\32-1_Ivanova_project1\obj\Release\_32_1_Ivanova_project1.Properties.Resources.resources
+C:\Users\Влада\source\repos\32-1_Ivanova_project1\32-1_Ivanova_project1\obj\Release\32-1_Ivanova_project1.csproj.GenerateResource.cache
+C:\Users\Влада\source\repos\32-1_Ivanova_project1\32-1_Ivanova_project1\obj\Release\32-1_Ivanova_project1.csproj.CoreCompileInputs.cache

@@ -90,7 +90,34 @@ namespace _32_1_Ivanova_project1
         {
             network.Train(network);
 
+            chart_Eavr.Series[0].Points.Clear();
+            for (int i = 0; i < network.E_Error_Avr.Length; i++)
+            {
+                chart_Eavr.Series[0].Points.AddY(network.E_Error_Avr[i]);
+            }
+
+
             MessageBox.Show("Обучение успешно завершено.", "Информация", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private void chart_Eavr_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        // Обработчик события клика кнопки "Тестировать"
+        private void button_Testing_Click(object sender, EventArgs e)
+        {
+            network.Test();
+
+            for (int i = 0; i < network.E_Error_Avr.Length; i++)
+            {
+                int idx = chart_Eavr.Series[0].Points.AddY(network.E_Error_Avr[i]);
+                chart_Eavr.Series[0].Points[idx].Color = Color.Blue;
+            }
+
+            MessageBox.Show("Тестирование успешно завершено.", "Информация",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
     }
 }

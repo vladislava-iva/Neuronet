@@ -17,22 +17,26 @@ namespace _32_1_Ivanova_project1.NeuroNet
         {
             double e_sum = 0;
             for (int i = 0; i < neurons.Length; i++)
-                e_sum += neurons[i].Output;
+                e_sum += neurons[i].Output; // Σ e^s[j]
 
             for (int i = 0; i < neurons.Length; i++)
-                net.Fact[i] = neurons[i].Output / e_sum;   
+                net.Fact[i] = neurons[i].Output / e_sum;  // pₖ = e ^ s[k] / Σ e ^ s[j]
         }
 
         // Обратный проход
         public override double[] BackwardPass(double[] errors)
         {
-            double[] gr_sum = new double[numofneurons];
-            // Вычисление градиентных сумм выходного слоя
-            for (int j = 0; j < numofneurons; j++)
+            //double[] gr_sum = new double[numofneurons];       
+            //for (int j = 0; j < numofneurons; j++)            
+            //    for (int k = 0; k < numofprevneurons; k++)    
+            //        sum += neurons[k].Weights[j + 1] * errors[j]; 
+            
+            double[] gr_sum = new double[numofprevneurons]; 
+            for (int j = 0; j < numofprevneurons; j++)
             {
                 double sum = 0;
-                for (int k = 0; k < numofprevneurons; k++)
-                    sum += neurons[k].Weights[j + 1] * errors[j];
+                for (int k = 0; k < numofneurons; k++)
+                    sum += neurons[k].Weights[j + 1] * errors[k];
                 gr_sum[j] = sum;
             }
 
