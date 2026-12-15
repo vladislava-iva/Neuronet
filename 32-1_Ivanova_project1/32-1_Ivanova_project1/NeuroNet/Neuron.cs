@@ -41,14 +41,15 @@ namespace _32_1_Ivanova_project1.NeuroNet
             switch (type)
             {
                 case NeuronType.Hidden:
-                    output = hyperFunc(sum); //метод в соответствии с инд. заданием (// y = th(s))
+                    output = tgh(sum); //метод в соответствии с инд. заданием (// y = th(s))
                     derivative = hyperFun_Derivativator(sum);  // f'(s)
                     break;
 
                 case NeuronType.Output:
-                    output = Exp(sum); // только числитель Softmax, тк деление в OutputLayer
-                                       // Деление на сумму по всем выходам делает OutputLayer, 
-                                       // т.к. отдельный нейрон не знает значений соседей
+                    output = Exp(sum);
+                    derivative = Exp(sum);// только числитель Softmax, тк деление в OutputLayer
+                                                             // Деление на сумму по всем выходам делает OutputLayer, 
+                                                             // т.к. отдельный нейрон не знает значений соседей
                     break;
 
             }
@@ -56,17 +57,15 @@ namespace _32_1_Ivanova_project1.NeuroNet
 
         //гиперболический тангенс через экспоненты: 
         //th(s) = (e^s - e^-s) / (e^s + e^-s). Значение лежит в интервале (-1; 1).
-        private double hyperFunc(double sum)
+        private double tgh(double sum)
         {
-            double ePlus = Exp(sum);
-            double eMinus = Exp(-sum);
-            return (ePlus - eMinus) / (ePlus + eMinus); // формула через экспоненту
+
+            return 1.0-2.0/(Exp(2.0*sum)+1.0); // формула через экспоненту
         }
 
         private double hyperFun_Derivativator(double sum)
         {
-            double th = hyperFunc(sum); // пересчитываем th
-            return 1 - th * th;   // th'(s) = 1 - th^2(s)
+            return 1 - output * output;   // th'(s) = 1 - th^2(s)
         }
 
 

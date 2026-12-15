@@ -18,7 +18,7 @@ namespace _32_1_Ivanova_project1.NeuroNet
         protected string pathFileWeights;     // Путь к файлу с весами
         protected int numofneurons;           // Число нейронов текущего слоя
         protected int numofprevneurons;       // Число нейронов предыдущего слоя (= число входов)
-        protected const double learningrate = 0.06; // Скорость обучения (размер шага обучения)
+        protected const double learningrate = 0.057; // Скорость обучения (размер шага обучения)
         protected const double momentum = 0.367;      // Момент обучения (доля прошлого шага)
         protected double[,] lastdeltaweights;       // Веса предыдущей итерации для момента
         protected Neuron[] neurons;                 // Массив нейронов

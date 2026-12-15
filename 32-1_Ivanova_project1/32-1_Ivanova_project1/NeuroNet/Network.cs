@@ -41,7 +41,7 @@ namespace _32_1_Ivanova_project1.NeuroNet
         public void Train(Network net)
         {
             input_layer = new InputLayer(NetworkMode.Train);
-            int epoches = 7;
+            int epoches = 100;
             double tmpSumError;
             double[] errors;
             double[] tmp_gsums1;
